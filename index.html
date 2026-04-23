@@ -7,170 +7,85 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- 顶部导航 -->
-    <nav class="top-nav">
-        <div class="nav-brand">
-            <div class="logo">🎓</div>
-            <div>
-                <h1>申诉案例海报生成器 <span class="subtitle">按模板精确还原 · 支持本地图片上传</span></h1>
-            </div>
-        </div>
-        <div class="nav-actions">
-            <!-- 可添加导出按钮等 -->
-        </div>
-    </nav>
-
     <div class="container">
+        <header>
+            <h1>🎓 申诉案例海报生成器</h1>
+            <p class="subtitle">按模板规格精确还原 · 支持本地图片上传</p>
+        </header>
+
         <main class="main-content">
-            <!-- 左侧边栏 -->
-            <aside class="sidebar">
-                <ul class="sidebar-menu">
-                    <li>
-                        <a href="#" class="active">
-                            <span class="icon">📝</span>
-                            <span>案例信息</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <span class="icon">🖼️</span>
-                            <span>截图上传</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <span class="icon">✨</span>
-                            <span>AI 改写</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <span class="icon">⚙️</span>
-                            <span>设置</span>
-                        </a>
-                    </li>
-                </ul>
-            </aside>
+            <!-- 左侧：输入表单 -->
+            <section class="input-section">
+                <h2>📋 填写案例信息</h2>
 
-            <!-- 中间内容区 -->
-            <div class="content-area">
-                <!-- 基本信息卡片 -->
-                <section class="section-card">
-                    <div class="section-header">
-                        <h2 class="section-title">
-                            <span>📋</span>
-                            填写案例信息
-                        </h2>
-                        <span class="section-badge">必填</span>
-                    </div>
-
-                    <form id="posterForm" onsubmit="return false;">
-                        <div class="form-grid">
-                            <div class="form-group full-width">
-                                <label for="school">国家｜学校名称 <span class="required">*</span></label>
-                                <input type="text" id="school" name="school" placeholder="例如：南安普顿大学" value="南安普顿大学">
-                            </div>
-
-                            <div class="form-group full-width">
-                                <label for="crisis">危机情况 <span class="required">*</span></label>
-                                <textarea id="crisis" name="crisis" rows="3" placeholder="例如：ddl为1月8日的作业，学生1月26日才发现未成功提交，希望申请免除迟交处罚">ddl为1月8日的作业，学生1月26日才发现未成功提交，希望申请免除迟交处罚</textarea>
-                                <button type="button" class="ai-btn" onclick="rewriteCrisis()">
-                                    <span>✨</span>
-                                    <span>AI 智能改写</span>
-                                </button>
-                            </div>
-
-                            <div class="form-group full-width">
-                                <label for="solution">处理过程 <span class="required">*</span></label>
-                                <textarea id="solution" name="solution" rows="3" placeholder="例如：申诉团队第一时间了解情况，制定方案并协助准备材料">申诉团队第一时间了解情况，制定方案并协助准备材料，最终成功免除迟交处罚</textarea>
-                                <button type="button" class="ai-btn" onclick="rewriteSolution()">
-                                    <span>✨</span>
-                                    <span>AI 智能改写</span>
-                                </button>
-                            </div>
-
-                            <div class="form-group full-width">
-                                <label for="result">申诉结果 <span class="required">*</span></label>
-                                <input type="text" id="result" name="result" placeholder="例如：申诉成功" value="申诉成功">
-                            </div>
-                        </div>
-                    </form>
-                </section>
-
-                <!-- 截图上传卡片 -->
-                <section class="section-card">
-                    <div class="section-header">
-                        <h2 class="section-title">
-                            <span>📎</span>
-                            成功截图
-                        </h2>
-                    </div>
-
-                    <div id="dropZone" class="upload-card" onclick="document.getElementById('fileInput').click()">
-                        <input type="file" id="fileInput" accept="image/*" multiple hidden>
-                        <div class="upload-icon">📁</div>
-                        <div class="upload-text">点击或拖拽上传图片</div>
-                        <div class="upload-hint">支持 JPG / PNG / GIF / WebP，可多选</div>
-                    </div>
-
-                    <div id="screenshotPreviewList" class="screenshot-preview-list"></div>
-                </section>
-
-                <!-- 水印设置卡片 -->
-                <section class="section-card">
-                    <div class="section-header">
-                        <h2 class="section-title">
-                            <span>🔒</span>
-                            水印设置
-                        </h2>
-                    </div>
-
-                    <div class="watermark-toggle">
-                        <div class="toggle-switch" id="watermarkToggle" onclick="toggleWatermark()"></div>
-                        <div>
-                            <div style="font-weight: 600; font-size: 14px;">启用水印</div>
-                            <div style="font-size: 12px; color: var(--gray-400); margin-top: 2px;">在成功截图上叠加透明水印</div>
+                <form id="posterForm" onsubmit="return false;">
+                    <!-- 水印设置 -->
+                    <div class="form-group">
+                        <label>🖼️ 水印（可选）</label>
+                        <div id="watermarkToggle" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                            <input type="checkbox" id="watermarkEnabled" onchange="toggleWatermark()">
+                            <label for="watermarkEnabled" style="margin:0;cursor:pointer;">启用水印</label>
                         </div>
                     </div>
-                </section>
 
-                <!-- 操作按钮 -->
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary" onclick="generatePreview()">
-                        <span>🎨</span>
-                        <span>生成预览</span>
-                    </button>
-                    <button type="button" class="btn btn-primary" onclick="downloadPoster()">
-                        <span>📥</span>
-                        <span>下载海报</span>
-                    </button>
+                    <div class="form-group">
+                        <label for="school">国家｜学校名称 *</label>
+                        <input type="text" id="school" name="school" placeholder="例如：南安普顿大学" value="南安普顿大学">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="crisis">危机情况 *</label>
+                        <textarea id="crisis" name="crisis" rows="3" placeholder="例如：ddl为1月8日的作业，学生1月26日才发现未成功提交，希望申请免除迟交处罚">ddl为1月8日的作业，学生1月26日才发现未成功提交，希望申请免除迟交处罚</textarea>
+                        <button type="button" class="ai-btn" onclick="rewriteCrisis()">✨ AI改写</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="solution">处理过程 *</label>
+                        <textarea id="solution" name="solution" rows="3" placeholder="例如：申诉团队第一时间了解情况，制定方案并协助准备材料">申诉团队第一时间了解情况，制定方案并协助准备材料，最终成功免除迟交处罚</textarea>
+                        <button type="button" class="ai-btn" onclick="rewriteSolution()">✨ AI改写</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="result">申诉结果 *</label>
+                        <input type="text" id="result" name="result" placeholder="例如：申诉成功" value="申诉成功">
+                    </div>
+
+                    <!-- 截图上传区 -->
+                    <div class="form-group">
+                        <label>📎 成功截图</label>
+                        <div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click()">
+                            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                            <div class="drop-zone-text">
+                                <p>📁 点击此处或拖拽图片上传</p>
+                                <p class="drop-zone-hint">支持 JPG / PNG / GIF / WebP，可多选</p>
+                            </div>
+                        </div>
+                        <div id="screenshotPreviewList" class="screenshot-preview-list"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="preview-btn" onclick="generatePreview()">🎨 生成预览</button>
+                        <button type="button" class="download-btn" onclick="downloadPoster()">📥 下载海报</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 右侧：海报预览 -->
+            <section class="preview-section">
+                <h2>🖼️ 海报预览</h2>
+                <div id="posterPreview" class="poster-wrapper">
+                    <p class="placeholder-text">填写表单后点击「生成预览」</p>
                 </div>
-            </div>
-
-            <!-- 右侧预览区 -->
-            <aside class="preview-section">
-                <div class="preview-card">
-                    <div class="preview-header">
-                        <h3 class="preview-title">🖼️ 海报预览</h3>
-                        <span class="preview-status">实时预览</span>
-                    </div>
-                    <div id="posterPreview" class="poster-wrapper">
-                        <div class="placeholder-text">
-                            <div class="placeholder-icon">🎨</div>
-                            <p>填写表单后点击「生成预览」</p>
-                        </div>
-                    </div>
-                </div>
-            </aside>
+            </section>
         </main>
-    </div>
 
-    <!-- 合规检查弹窗 -->
-    <div id="complianceOverlay" class="overlay" style="display:none;" onclick="closeComplianceAlert()"></div>
-    <div id="complianceAlert" class="compliance-alert" style="display: none;">
-        <h3>⚠️ 合规检查提示</h3>
-        <p id="complianceMessage"></p>
-        <button onclick="closeComplianceAlert()">我知道了</button>
+        <!-- 合规检查弹窗 -->
+        <div id="complianceOverlay" class="overlay" style="display:none;" onclick="closeComplianceAlert()"></div>
+        <div id="complianceAlert" class="compliance-alert" style="display: none;">
+            <h3>⚠️ 合规检查提示</h3>
+            <p id="complianceMessage"></p>
+            <button onclick="closeComplianceAlert()">我知道了</button>
+        </div>
     </div>
 
     <script src="js/ai-writer.js"></script>
